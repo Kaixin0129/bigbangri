@@ -1,0 +1,2121 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIGBANG OT5</title>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="bigbangri">
+  <link rel="manifest" href="/site.webmanifest">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #111;
+      color: white;
+    }
+
+    main {
+      padding: 40px;
+      text-align: center;
+    }
+
+    .content-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      margin: 40px auto 0;
+      max-width: 1000px;
+    }
+
+    .video-container {
+      flex: 1 1 800px;
+      max-width: 500px;
+    }
+
+    .video-container iframe {
+        width: 450px;
+        height: 350px;
+        border-radius: 10px;
+    }
+
+    .video-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .video-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: 600px;
+    }
+
+    .video-box iframe {
+      width: 450px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    video {
+      width: 500px;
+      height: 400px;
+      border-radius: 8px;
+    }
+
+    .photo-container img {
+      height: 350px;
+      width: auto;
+      display: block;
+    }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border: none;
+    }
+
+    .text-container {
+      flex: 1 1 400px;
+      max-width: 500px;
+      text-align: left;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .text-button-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .button-container {
+      white-space: nowrap;
+      margin-top: 10px;
+    }
+    
+    @media (max-width: 768px) {
+    .text-button-container {
+      flex-direction: column;
+      align-items: flex-start;
+      }
+    }
+    
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 25px;
+      background-color: none;
+      border-radius: 5px 18px;
+      border: 2px solid white;
+      transition: background 0.3s ease;
+    }
+
+    .jump-button {
+      padding: 15px 25px;
+      background-color: #111;
+      color: white;
+      border: 2px solid white;
+      border-radius: 5px 18px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      min-width: 120px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .jump-button:hover {
+      background-color: white;
+      color: black;
+      cursor: pointer;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 20px;
+      height: 100px;
+    }
+
+    .title-group {
+      display: inline-block;
+    } 
+
+    .left-nav,
+    .right-nav {
+      position: absolute;
+      top: 10%;
+      transform: translateY(-50%);
+    }
+
+    .left-nav {
+      left: 0;
+    }
+
+    .right-nav {
+      right: 0;
+    }
+
+    .image-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 20px auto;
+      max-width: 1500px;
+    }
+
+    .image-row img {
+      width: auto;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .left-nav a,
+    .right-nav a {
+      padding: 18px 30px;
+      font-size: 18px;
+      border-radius: 5px 18px;
+      color: white;
+      text-decoration: none;
+      border: 2px solid white;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    .left-nav a:hover,
+    .right-nav a:hover {
+      background-color: white;
+      color: #111;
+      cursor: pointer;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .full-width-line {
+      width: 90vw;
+      border: none;
+      border-top: 1px solid white;
+      margin: 20px 0;
+    }
+
+@media only screen and (max-width: 768px) {
+    .header-container {
+      height: auto;
+      min-height: 100px;
+      padding: 20px 0;
+      align-items: flex-start;
+    }
+
+    .title-group {
+      width: 100%;
+      padding: 0 120px;
+      text-align: center;
+    }
+
+    .title-group h1 {
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.3;
+      font-size: 42px;
+    }
+
+    html, body {
+        height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    body {
+        transform: scale(0.59);
+        transform-origin: top left;
+        width: 169.5%;
+        height: calc(100vh / 0.59);
+    }
+
+    .full-width-line {
+        transform: scaleX(1.6949);
+        transform-origin: left;
+    }
+
+    #global-player {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100vw !important;
+        z-index: 10000 !important;
+        background: #111 !important;
+        border-top: 1px solid #333 !important;
+        margin: 0 !important;
+        padding: 4px 6px !important;
+        box-sizing: border-box !important;
+        min-height: 35px !important;
+        transform: none !important;
+    }
+
+    #global-player * {
+        transform: none !important;
+    }
+
+    .container {
+        padding-bottom: 45px !important;
+    }
+    
+    .album-detail {
+        padding-bottom: 45px !important;
+    }
+    
+    .album-grid {
+        padding-bottom: 45px !important;
+    }
+}
+
+  .slider {
+    display: flex;
+    flex-wrap: nowrap;
+    transition: transform 0.5s ease;
+  }
+
+  .slide-item {
+    flex-shrink: 0;
+    width: 500px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .slide-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    padding: 0 10px;
+  }
+
+  .slide-item img {
+    max-width: calc(100% - 40px);
+    max-height: 100%;
+  }
+
+  .slider-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto;
+    max-width: fit-content;
+  }
+
+  .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 500px;
+    height: 400px;
+  }
+
+  .right-side{
+    position: relative;
+    align-items:center;
+  }
+
+  .slide-counter{
+    position: absolute;
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .nav-button{
+    background-color: rgba(255,255,255,0.7);
+    border:none;
+    padding:10px 15px;
+    font-size:24px;
+    cursor:pointer;
+    border-radius:10px;
+    transition: background-color 0.3s;
+  }
+
+  .nav-button.left {
+    right: calc(100% + 10px);
+  }
+
+  </style>
+</head>
+<body>
+<main>
+  <div class="header-container">
+    <nav class="left-nav">
+      <a href="./">Back</a>
+    </nav>
+    <div class="title-group">
+      <h1>2026 XX : COSMOS World Tour</h1>
+    </div>
+    <nav class="right-nav">
+      <a href="/collection.html">Home</a>
+    </nav>
+  </div>
+
+  <div style="text-align: center;" id="block1">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - BIGBANG 官方应援棒 钥匙扣 20TH ANNIVERSARY EDITION</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block2">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - BIGBANG 应援棒手腕绳</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-1.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block3">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - BIGBANG 应援棒徽章</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-2.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block4">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - BIGBANG 应援棒计数器钥匙扣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-3.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block5">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 贴纸包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-4.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block6">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 键帽钥匙扣（单键）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-5.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block7">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 键帽钥匙扣（三键）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-6.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block8">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 毛绒钥匙扣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-7.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block9">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 迷你夹克钥匙扣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-8.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block10">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 水钻钥匙扣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-9.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block11">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 手机腕绳</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-10.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block12">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 旅行套装</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-11.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block13">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 座钟</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-12.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block14">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 大毛巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-13.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block15">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 户外拖鞋</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-14.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block16">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 金属登山扣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-15.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block17">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 美甲贴</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-16.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block18">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 手链</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-17.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block19">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 项链</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-18.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block20">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 发夹</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-19.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block21">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 胸针</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-20.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block22">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 单肩包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-21.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block23">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 旅行折叠包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-22.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block24">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 托特包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-23.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block25">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 丝巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-24.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block26">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 头巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-25.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block27">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - APPLIQUE 棒球帽</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-26.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block28">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - LOGO 棒球帽</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-27.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block29">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - TWO-TONE 棒球帽</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-28.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block30">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 无袖上衣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-29.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block31">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - T恤</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-30.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block32">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 连帽衫</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-31.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block33">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 风衣</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-32.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block34">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 队服</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-33.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block35">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 夹克</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-34.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block36">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 入耳式耳机</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-35.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block37">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 磁吸蓝牙音箱</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-36.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block38">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演应援毛巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-37.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block39">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演 头巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-38.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block40">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演 T恤</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-39.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block41">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演 连帽衫</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-40.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block42">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演环保袋 M</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-41.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block43">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 巡演环保袋 L</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-42.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block44">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - T恤_GOYANG EDITION</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-43.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block45">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 拉链连帽衫_GOYANG EDITION</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-44.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block46">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 环保袋_GOYANG EDITION</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-45.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block47">
+    <p>2026 - 2026 World Tour XX : COSMOS in Goyang - 官方周边商品一览</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-46.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-47.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-48.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-49.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-50.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-51.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-52.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-53.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-54.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-55.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-56.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-57.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-58.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-59.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-60.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block48">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】T恤 A（白色/黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-61.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-62.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-63.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-64.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block49">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】T恤 B（白色/黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-65.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-66.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-67.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-68.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block50">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】连帽衫（黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-69.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-70.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block51">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】运动长裤（黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-71.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-72.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block52">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 卫衣套装（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-73.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-74.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block53">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 卫衣套装（NAGOYA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-75.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block54">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 卫衣套装（FUKUOKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-76.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block55">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 短款长袖T恤（白色/黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-77.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-78.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block56">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 运动夹克（白色/黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-79.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-80.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-81.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-82.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block57">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 摇粒绒外套</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-83.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-84.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block58">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - MA-1 飞行夹克</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-85.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-86.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block59">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 大托特包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-87.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-88.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block60">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 购物袋</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-89.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-90.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block61">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 斜挎包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-91.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block62">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】运动毛巾（黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-92.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block63">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】运动毛巾（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-93.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block64">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】运动毛巾（FUKUOKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-94.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block65">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【FC Member Exclusive】运动毛巾（白色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-95.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block66">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】帽子（黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-96.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-97.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block67">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】帽子（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-98.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-99.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block68">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】帽子（NAGOYA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-100.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-101.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block69">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】帽子（TOKYO）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-102.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-103.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block70">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 【TOUR】帽子（FUKUOKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-104.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-105.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block71">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 手帕（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-106.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block72">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 手帕（NAGOYA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-107.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block73">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 手帕（TOKYO）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-108.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block74">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 抱枕钥匙扣（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-109.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block75">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 御守（OSAKA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-110.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-111.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-112.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block76">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 御守（NAGOYA）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-113.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block77">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 毛毯</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-114.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-115.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block78">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 平板收纳包（13 inch）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-116.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block79">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 围巾</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-117.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block80">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 折叠雨伞</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-118.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-119.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block81">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 应援棒收纳包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-120.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-121.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-122.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-123.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block82">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - Shoulder strap</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-124.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-125.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block83">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 迷你收纳包</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-126.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block84">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 应援棒灯环 A</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-127.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-128.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block85">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 应援棒灯环 B</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-129.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block86">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 大贴纸套装</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-130.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block87">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 蜡烛（白色/黑色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-131.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-132.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-133.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block88">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 地毯</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-134.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block89">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 清酒瓶 &amp; 酒杯套装</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-135.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block90">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 剑玉</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-136.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block91">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 拼图（1,000 pieces）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-137.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block92">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 官方应援棒 钥匙扣 JP（黑色/红色/蓝色/黄色）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-138.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-139.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-140.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-141.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <div style="text-align: center;" id="block93">
+    <p>2026 - 2026 World Tour XX : COSMOS in Japan - 扭蛋（16 types in total, random）</p>
+    <div class="slider-container">
+      <button class="nav-button left" onclick="slide(this)">&#8592;</button>
+      <div class="slider-wrapper">
+        <div class="slider">
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-142.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-143.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-144.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-145.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-146.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-147.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-148.webp" class="slide-img">
+          </div>
+          <div class="slide-item">
+            <img src="tour-2026-cosmos-149.webp" class="slide-img">
+          </div>
+        </div>
+      </div>
+      <div class="right-side"><p class="slide-counter"></p><div class="right-side"><p class="slide-counter"></p><button class="nav-button right" onclick="slide(this)">&#8594;</button></div></div>
+    </div>
+  </div>
+  <hr class="full-width-line">  
+
+  <br><br><br>
+  <div class="header-container">
+    <nav class="left-nav">
+      <a href="./">Back</a>
+    </nav>
+    <div class="title-group">
+      <div id="footer"></div>
+    </div>    
+    <nav class="right-nav">
+      <a href="/collection.html">Home</a>
+    </nav>
+  </div>
+
+
+</main>
+<script src="/player.js"></script>
+<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9714244831616399" crossorigin="anonymous"></script>
+  <script>
+    fetch("/footer1.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+
+const sliderStates = new Map();
+
+function slide(button) {
+  const container = button.closest('.slider-container');
+  const slider = container.querySelector('.slider');
+  const slides = slider.querySelectorAll('.slide-item');
+  const isNext = button.classList.contains('right');
+  const slideWidth = 500;
+
+  let state = sliderStates.get(slider);
+  if (state === undefined) {
+    state = 0;
+  }
+
+  if (isNext) {
+    state = (state + 1) % slides.length;
+  } else {
+    state = (state - 1 + slides.length) % slides.length;
+  }
+
+  sliderStates.set(slider, state);
+
+  const offset = state * slideWidth;
+  slider.style.transform = `translateX(-${offset}px)`;
+
+  const counter = container.querySelector('.slide-counter');
+  counter.textContent = `${state + 1}/${slides.length}`;
+}
+
+document.querySelectorAll('.slider-container').forEach(container => {
+  const slides = container.querySelectorAll('.slide-item');
+  const counter = container.querySelector('.slide-counter');
+
+  counter.textContent = `1/${slides.length}`;
+});
+
+  </script>
+
+</body></html>
