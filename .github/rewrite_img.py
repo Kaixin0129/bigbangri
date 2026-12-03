@@ -1,9 +1,10 @@
 import json,os,re,sys,urllib.parse as U
 H=json.load(open('.github/imgmap.json',encoding='utf-8'))['files']
-base='https://kaixin0129.github.io/'
+# Use jsDelivr instead of kaixin0129.github.io so album pages do not trigger GitHub Pages per-IP rate limits.
+base='https://cdn.jsdelivr.net/gh/Kaixin0129/'
 rx=re.compile(r'''(?i)(?P<pre>\b(?:src|href|data-src|poster)\s*=\s*)(?P<q>["'])(?P<v>[^"'<>]*)(?P=q)|(?P<pre2>url\(\s*)(?P<q2>["']?)(?P<v2>[^)"'<>]+)(?P=q2)(?P<post2>\s*\))''')
 skip={'.git','.history','node_modules','_pagefind','.vscode','.github'}
-nf=nr=0
+nf=nr=nl=0
 for d,ds,fs in os.walk('.'):
   ds[:]=[x for x in ds if x not in skip]
   rel=os.path.relpath(d,'.').replace('\\','/'); rel='' if rel=='.' else rel
@@ -32,6 +33,16 @@ for d,ds,fs in os.walk('.'):
       if u: return m.group('pre2')+m.group('q2')+url+m.group('q2')+m.group('post2')
       return m.group('pre')+m.group('q')+url+m.group('q')
     n=rx.sub(f,t)
-    if c[0]:
-      open(p,'wb').write((b'\xef\xbb\xbf' if bom else b'')+n.encode('utf-8')); nf+=1; nr+=c[0]
-print('files',nf,'refs',nr)
+    def lazy(m):
+      attrs=m.group(1)
+      if re.search(r'(?i)\bloading\s*=', attrs):
+        return m.group(0)
+      core=attrs.rstrip()
+      if core.endswith('/'):
+        return '<img'+core[:-1]+' loading="lazy" />'
+      return '<img'+attrs+' loading="lazy">'
+    n2=re.sub(r'(?i)<img\b([^>]*?)>', lazy, n)
+    added=n2.count('loading="lazy"')-n.count('loading="lazy"')
+    if c[0] or n2!=n:
+      open(p,'wb').write((b'\xef\xbb\xbf' if bom else b'')+n2.encode('utf-8')); nf+=1; nr+=c[0]; nl+=added
+print('files',nf,'refs',nr,'lazy',nl)
